@@ -15,6 +15,14 @@ speaker: resource-person-2
 prerequisites: ["5"]
 ---
 
+## Guides
+
+| # | Guide | What it covers |
+|---|-------|----------------|
+| 1 | [Choosing a Model](choosing-models/) | Where to get free, paid and pretrained models, and how to choose the right one for your task and hardware |
+| 2 | [Hybrid AI Models](hybrid/) | Using a local and a cloud model together, and when that is worth it |
+| 3 | [OpenRouter](openrouter/) | One account and API key for hundreds of cloud models |
+
 ## Kinds of models
 
 - **Text models (LLMs):** read and write text and code.

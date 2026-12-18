@@ -3,7 +3,7 @@ title: "Choosing a Model"
 session_label: "Local AI models"
 ---
 
-This guide explains where to get free and paid models, where pretrained models come from, and how to choose the right one for your task and hardware. It applies to every tool in this folder: [Ollama](../ollama/), [LM Studio](../lm-studio/), [Open WebUI](../open-webui/), [llama.cpp](../llama-cpp/) and [Jan AI](../jan-ai/).
+This guide explains where to get free and paid models, where pretrained models come from, and how to choose the right one for your task and hardware. It applies to every tool in Session 5: [Ollama](../../05-running-local-ai-models/ollama/), [LM Studio](../../05-running-local-ai-models/lm-studio/), [Open WebUI](../../05-running-local-ai-models/open-webui/), [llama.cpp](../../05-running-local-ai-models/llama-cpp/) and [Jan AI](../../05-running-local-ai-models/jan-ai/).
 
 ## 1. Overview: The Decision in Five Steps
 

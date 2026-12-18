@@ -33,12 +33,6 @@ Open the guide you need from the tables below.
 | 4 | [llama.cpp](llama-cpp/) | The C/C++ inference engine behind many tools | Maximum control and performance |
 | 5 | [Jan AI](jan-ai/) | Open-source desktop app, an offline ChatGPT alternative | Privacy-focused users |
 
-#### Models
-
-| # | Guide | What it covers |
-|---|-------|----------------|
-| 6 | [Choosing a Model](choosing-models/) | Where to get free, paid and pretrained models, and how to choose the right one |
-
 ### Key Concepts
 
 | Concept | Meaning |
