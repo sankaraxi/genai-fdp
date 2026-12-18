@@ -22,9 +22,9 @@ AI can draft **visuals** and **questions** in minutes. The habit that makes it s
 
 Three routes, from most to least reliable for teaching:
 
-1. **Diagrams from text (best for accuracy).** Ask the model to write diagram code, such as Mermaid, and render it. The diagram stays editable and exact. Mermaid is a text-based diagramming language. [VERIFY the Mermaid live editor still renders what you paste]
+1. **Diagrams from text (best for accuracy).** Ask the model to write diagram code, such as Mermaid, and render it. The diagram stays editable and exact. Mermaid is a text-based diagramming language.
 2. **Whiteboard-style sketches.** Tools like Excalidraw let you draw simply; AI can give you a layout idea.
-3. **Image generation (illustrations).** Good for mood and cover pictures. Weak at labels and accurate scientific diagrams, since text inside generated images is often garbled. Check licence and your institution's rules before reuse. [VERIFY tool terms]
+3. **Image generation (illustrations).** Good for mood and cover pictures. Weak at labels and accurate scientific diagrams, since text inside generated images is often garbled. Check licence and your institution's rules before reuse.
 
 > [!NOTE] For anything with labels, equations or data, prefer route 1 and check every label.
 

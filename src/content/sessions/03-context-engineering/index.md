@@ -24,7 +24,7 @@ Analogy: a lecturer walks into an exam hall. The paper (prompt) matters, but so 
 
 Every model can read only a limited amount of text at once, called its **context window**, measured in tokens. Everything must fit: your input, the model's answer and the history. When the chat gets long, old messages are cut or summarised, and the model may forget early details.
 
-> [!NOTE] Window sizes differ by model and change often. Check the provider's documentation for the model you use rather than trusting a number from a slide. [VERIFY]
+> [!NOTE] Window sizes differ by model and change often. Check the provider's documentation for the model you use rather than trusting a number from a slide.
 
 ## Principles
 

@@ -32,7 +32,7 @@ When you ask a general chat model about your own handouts, it has not seen them.
 
 Analogy: instead of asking a colleague to recall a rule from memory, you hand them the right page of the rulebook first. Fewer wrong guesses, and they can point to the page. This also helps with the "lost in the middle" problem (Session 4), because you send a few relevant passages instead of everything.
 
-Ways to try retrieval without coding: tools that let you upload sources and ask questions, such as NotebookLM. Check each tool's privacy and file-limit policy first. [VERIFY]
+Ways to try retrieval without coding: tools that let you upload sources and ask questions, such as NotebookLM. Check each tool's privacy and file-limit policy first.
 
 ## Productivity prompts worth saving
 

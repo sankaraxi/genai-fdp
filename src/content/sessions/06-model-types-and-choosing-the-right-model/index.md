@@ -30,7 +30,7 @@ prerequisites: ["5"]
 - **Image generation models:** make pictures from text descriptions (Session 9).
 - **Speech models:** turn speech into text, or text into speech.
 - **Embedding models:** turn text into numbers so similar meanings sit close together. They power search (Session 10).
-- **Reasoning-focused models:** spend extra effort "thinking" before answering. Names and features change fast, so check the provider's page. [VERIFY]
+- **Reasoning-focused models:** spend extra effort "thinking" before answering. Names and features change fast, so check the provider's page.
 
 ## Open, local and frontier
 
@@ -43,7 +43,7 @@ prerequisites: ["5"]
 | Setup | You install and maintain | Open a website |
 | Works offline | Yes | No |
 
-"Open-weight" means the trained model file is published so anyone can run it; licences differ, so read the licence before using a model in a course. [VERIFY licences of any model you adopt]
+"Open-weight" means the trained model file is published so anyone can run it; licences differ, so read the licence before using a model in a course.
 
 ## Choose by task
 
@@ -69,7 +69,7 @@ Start small. Try the cheap or local model first. If the answer is not good enoug
 
 ## Benchmarks and leaderboards
 
-Public leaderboards rank models on tests, but a high score on a test is not the same as being best for your course. Treat rankings as a starting list and try two models on your own task. [VERIFY any leaderboard before quoting it]
+Public leaderboards rank models on tests, but a high score on a test is not the same as being best for your course. Treat rankings as a starting list and try two models on your own task.
 
 ## Responsible use
 

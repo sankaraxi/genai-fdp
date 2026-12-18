@@ -22,7 +22,7 @@ What they reported: performance is often **highest when the relevant information
 
 Analogy: when you read a long email, you remember the first lines and the last lines (and the sign-off). The middle paragraphs blur.
 
-> [!NOTE] This is a research result about specific models tested at that time. Newer models may behave differently. Treat it as a design habit to test, not a law. The paper is listed in the resources; read the abstract. [VERIFY current behaviour of the models you use]
+> [!NOTE] This is a research result about specific models tested at that time. Newer models may behave differently. Treat it as a design habit to test, not a law. The paper is listed in the resources; read the abstract.
 
 ## Why you should care
 
