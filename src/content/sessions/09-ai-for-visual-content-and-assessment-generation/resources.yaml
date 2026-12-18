@@ -1,0 +1,5 @@
+items:
+  - { type: tool, title: "Mermaid (text-to-diagram) docs and live editor", url: "https://mermaid.js.org/", description: "Write diagrams as text; edit and render in the browser.", when: during }
+  - { type: tool, title: "Excalidraw", url: "https://excalidraw.com", description: "Simple browser whiteboard for sketches.", when: during }
+  - { type: link, title: "Bloom's Taxonomy (Vanderbilt Center for Teaching)", url: "https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/", description: "Guide to thinking levels for writing outcomes and questions.", when: before }
+  - { type: link, title: "Prompt engineering overview (Claude docs)", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview", description: "Prompting techniques that help structured output.", when: after }

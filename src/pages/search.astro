@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { url } from '../lib/config';
+const css = url('/pagefind/pagefind-ui.css');
+const js = url('/pagefind/pagefind-ui.js');
+---
+<Base title="Search" description="Search the whole site." noindex>
+  <PageHead title="Search" lede="Searches every page on this site, offline-capable and with no third party." />
+  <div id="search" data-pagefind-ignore></div>
+  <noscript><p>Search needs JavaScript. Use the <a href={url('/resources/')}>resource library</a> instead.</p></noscript>
+  <p id="search-dev" class="notice" hidden>Search is built by <code>npm run build</code> (Pagefind). It is not available in <code>npm run dev</code>.</p>
+  <link rel="stylesheet" href={css} />
+  <script is:inline define:vars={{ js, bundle: url('/pagefind/') }} type="module">
+    try {
+      await import(js);
+      new PagefindUI({ element: '#search', bundlePath: bundle, showSubResults: true, resetStyles: false, showImages: false });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) { const i = document.querySelector('#search input'); if (i) { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); } }
+    } catch (e) { document.getElementById('search-dev').hidden = false; }
+  </script>
+  <style is:global>
+    #search { --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--text); --pagefind-ui-background: var(--bg); --pagefind-ui-border: var(--rule-strong); --pagefind-ui-tag: var(--bg-alt); --pagefind-ui-font: var(--font-ui); }
+  </style>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { config } from '../lib/config';
+const f = config.feedback;
+const configured = f.provider !== 'none' && (f.embedUrl || f.openUrl);
+---
+<Base title="Feedback" description="Share feedback on the programme.">
+  <PageHead title="Feedback" lede="Two minutes of feedback helps the next programme." />
+  {!configured ? (
+    <div class="notice">
+      <strong>Feedback form not set up yet.</strong> Create a form (Google Forms, Tally or Formspree) and paste its links into
+      <code>feedback:</code> in <code>site.config.yaml</code>. Suggested questions are in <code>docs/HOW-TO-ADD-CONTENT.md</code>.
+    </div>
+  ) : (
+    <>
+      {f.openUrl && <p class="ui"><a href={f.openUrl} target="_blank" rel="noopener">Open the form in a new tab</a></p>}
+      {f.embedUrl && <iframe class="embed" src={f.embedUrl} title="Feedback form" height={f.height} loading="lazy">Loading form. If it does not appear, use the link above.</iframe>}
+    </>
+  )}
+</Base>

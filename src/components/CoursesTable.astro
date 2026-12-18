@@ -1,0 +1,36 @@
+---
+import { one } from '../lib/data';
+interface Props { limit?: number; filter?: boolean }
+const { limit, filter = false } = Astro.props;
+const all = (await one('courses')).data.items;
+const items = limit ? all.slice(0, limit) : all;
+const topics = [...new Set(all.flatMap((c) => c.topics))].sort();
+const providers = [...new Set(items.map((c) => c.provider))];
+---
+{filter && (
+  <div class="controls no-print" data-course-controls data-js>
+    <label>Topic
+      <select id="course-topic"><option value="">All topics</option>{topics.map((t) => <option value={t}>{t}</option>)}</select>
+    </label>
+    <label>Provider
+      <select id="course-provider"><option value="">All providers</option>{providers.map((t) => <option value={t}>{t}</option>)}</select>
+    </label>
+    <span class="muted" id="course-count" aria-live="polite"></span>
+  </div>
+)}
+<div class="table-wrap" role="region" aria-label="Courses table, scrolls sideways on small screens" tabindex="0">
+  <table id="course-table">
+    <thead><tr><th scope="col">Provider</th><th scope="col">Course</th><th scope="col">Level</th><th scope="col">Duration</th>{filter && <th scope="col">Topics</th>}</tr></thead>
+    <tbody>
+      {items.map((c) => (
+        <tr data-provider={c.provider} data-topics={c.topics.join('|')}>
+          <td>{c.provider}</td>
+          <td><a href={c.url} rel="noopener" target="_blank">{c.title}</a><br /><span class="muted small">{c.description}</span></td>
+          <td>{c.level ?? '-'}</td>
+          <td>{c.duration ?? '-'}</td>
+          {filter && <td class="small">{c.topics.join(', ')}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import { config, url, absUrl } from '../lib/config';
+import { navItems, getSessions } from '../lib/data';
+import { statusLine } from '../lib/wording';
+
+interface Props { title?: string; description?: string; noindex?: boolean; pagefindIgnore?: boolean }
+const { title, description = config.programme.description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${config.programme.shortTitle}` : config.programme.title;
+const nav = navItems();
+const here = Astro.url.pathname;
+const sessions = await getSessions();
+const isCurrent = (href: string) => (href === '/' ? here === url('/') : here.startsWith(url(href)));
+const canonical = new URL(here, config.site.url).toString();
+const ogImage = absUrl('/og.png');
+---
+<!doctype html>
+<html lang="en" data-theme={config.theme.defaultTheme}
+  data-fdp-id={config.id} data-fdp-date={config.event.date} data-fdp-start={config.event.startTime}
+  data-fdp-end={config.event.endTime} data-fdp-tz={config.event.timezone} data-fdp-status={config.status}
+  data-fdp-progress={config.progress.enabled ? '1' : '0'} data-fdp-total={sessions.length}
+  style={`--accent:${config.theme.accent}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline define:vars={{ accentDark: config.theme.accentDark, accent: config.theme.accent }}>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('fdp-theme'); } catch (e) {}
+        if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+        var dark = d.getAttribute('data-theme') === 'dark';
+        d.style.setProperty('--accent', dark ? accentDark : accent);
+        d.__accents = { light: accent, dark: accentDark };
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href={url('/')}>{config.programme.shortTitle}</a>
+        <button type="button" class="btn-plain menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <div class="tools">
+          {config.progress.enabled && <a class="progress-line ui small" id="progress-line" href={url('/progress/')}>0 of {sessions.length} sessions complete</a>}
+          <a class="search-link" href={url('/search/')}>Search</a>
+          <button type="button" class="btn-plain" id="theme-btn">Dark</button>
+        </div>
+        <nav id="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={url(n.href)} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <slot name="head" />
+    <main class="wrap" id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site" data-pagefind-ignore>
+      <div class="wrap">
+        <ul>
+          <li><a href={url('/')}>Home</a></li>
+          <li><a href={url('/schedule/')}>Schedule</a></li>
+          <li><a href={url('/resources/')}>Resources</a></li>
+          {config.sections.qr && <li><a href={url('/qr/')}>QR code</a></li>}
+          <li><a href={url('/sitemap-index.xml')}>Sitemap</a></li>
+        </ul>
+        <p>{config.footer}</p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/chrome.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+---
+// Renders text, highlighting any [placeholder] segments so they are easy to spot and replace.
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(/(\[[^\]]+\])/g).filter(Boolean);
+---
+{parts.map((p) => /^\[[^\]]+\]$/.test(p) ? <span class="placeholder">{p}</span> : p)}

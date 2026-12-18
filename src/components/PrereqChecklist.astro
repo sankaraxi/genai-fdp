@@ -1,0 +1,30 @@
+---
+import { one } from '../lib/data';
+import { inlineMd } from '../lib/text';
+interface Props { interactive?: boolean; heading?: 'h2' | 'h3' }
+const { interactive = true, heading = 'h2' } = Astro.props;
+const H = heading;
+const p = (await one('prerequisites')).data;
+const total = p.groups.flatMap((g) => g.items).length;
+---
+{interactive && (
+  <p class="ui"><span class="count" id="check-count" data-total={total} aria-live="polite">0 of {total} done</span>
+    <span class="muted small"> &middot; saved only in this browser &middot; <button type="button" class="btn-plain no-print" id="check-reset">Clear ticks</button> <button type="button" class="btn-plain no-print" onclick="window.print()">Print</button></span></p>
+)}
+{p.groups.map((g) => (
+  <>
+    <H>{g.title}</H>
+    <ul class="checklist">
+      {g.items.map((i) => (
+        <li>
+          {interactive ? <input type="checkbox" id={`chk-${i.id}`} data-check-id={i.id} /> : <span aria-hidden="true">&bull;</span>}
+          <label for={interactive ? `chk-${i.id}` : undefined}>
+            <span set:html={inlineMd(i.text)} />{i.optional && <span class="tag"> optional</span>}
+            {i.link && <> (<a href={i.link} rel="noopener" target="_blank">link</a>)</>}
+            {i.note && <span class="note" set:html={inlineMd(i.note)} />}
+          </label>
+        </li>
+      ))}
+    </ul>
+  </>
+))}

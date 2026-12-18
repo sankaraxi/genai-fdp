@@ -1,0 +1,9 @@
+intro: "Doubt or Questions related to FDP , Kindly Contact:"
+people:
+  - { name: "Mathi Yuvarajan T K", role: "Head of GenAI", email: "mathiyuvarajan.tk@soi.kgkite.ac.in", phone: "+91 7904541630" }
+  - { name: "Pooja U", role: "Innovation Engineer II", email: "pooja.u@soi.kgkite.ac.in",}
+  - { name: "Pavithra B", role: "Innovation Engineer II", email: "pavithra.b@soi.kgkite.ac.in",}
+  - { name: "Devika E K S", role: "Innovation Engineer II", email: "devika.eks@soi.kgkite.ac.in",}
+  - { name: "Sankar K G", role: "Innovation Engineer II", email: "sankar.kg@soi.kgkite.ac.in",}
+venue:
+  note: "School Of Innovation"

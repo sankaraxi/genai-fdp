@@ -1,0 +1,35 @@
+intro: "You do not need to be a programmer. Do the **Hardware**, **Software** and **Accounts** items **before** the day: the model downloads are large and venue Wi-Fi may be slow."
+groups:
+  - title: Knowledge
+    items:
+      - { id: k-computer, text: "Comfortable using a laptop: installing apps, using a browser, copying and pasting.", note: "That is all that is required for most sessions." }
+      - { id: k-terminal, text: "Have opened a terminal or command prompt at least once.", optional: true, note: "Sessions 5, 7 and 11 use a few typed commands. Exact commands are given; copy buttons are provided." }
+      - { id: k-course, text: "Pick one real topic from your own subject (a unit you teach or a research area).", note: "We use it as the running example in every hands-on activity." }
+  - title: Hardware
+    items:
+      - { id: h-laptop, text: "A laptop that can be charged during the day, plus its charger." }
+      - { id: h-ram, text: "For local models: **16 GB RAM or more recommended**; 8 GB may work with small models and short context.", note: "Source: LM Studio system requirements page (checked 2026-12-15). Apple Silicon Mac, or Windows with AVX2 CPU support and ideally a GPU with at least 4 GB VRAM. Ollama's own requirements differ [VERIFY on ollama.com/download].", link: "https://lmstudio.ai/docs/app/system-requirements" }
+      - { id: h-disk, text: "At least 10 GB of free disk space for model files.", note: "[VERIFY] Rule of thumb only: small models are a few GB each." }
+      - { id: h-fallback, text: "If your laptop is too old, plan to pair with a neighbour for Session 5.", optional: true }
+  - title: Software
+    items:
+      - { id: s-browser, text: "A modern, up-to-date web browser (Chrome, Edge, Firefox or Safari)." }
+      - { id: s-ollama, text: "Install **Ollama**.", link: "https://ollama.com/download", note: "Free installer for macOS, Windows and Linux." }
+      - { id: s-lmstudio, text: "Install **LM Studio**.", link: "https://lmstudio.ai/", note: "Free desktop app for running local models with a chat window." }
+      - { id: s-editor, text: "A code editor, for example Visual Studio Code.", link: "https://code.visualstudio.com/", note: "Any editor you like is fine." }
+      - { id: s-node, text: "Optional: Node.js (needed only if you want to try the OpenCode command-line tool).", optional: true, link: "https://nodejs.org/", note: "[VERIFY] Check the OpenCode install page for the current method." }
+  - title: Accounts
+    items:
+      - { id: a-chat, text: "An account with at least one AI chat assistant (free plan is enough).", note: "Any major provider works. Sign in once on your laptop before the day." }
+      - { id: a-github, text: "Optional: a GitHub account.", optional: true, link: "https://github.com/signup", note: "Useful for Session 7 (code) and for saving your work." }
+      - { id: a-zapier, text: "A free Zapier account for Session 11.", link: "https://zapier.com/", note: "[VERIFY] Free-plan limits and AI features change; check on the day." }
+setupTest:
+  title: "Test your setup (local models, Session 5)"
+  intro: "Do this at home. If every step works, you are ready. Run the commands in a terminal (Terminal on macOS, PowerShell on Windows). The model name below is only an example; any small model from the [Ollama library](https://ollama.com/library) works."
+  steps:
+    - { text: "Check Ollama is installed.", command: "ollama --version" }
+    - { text: "Download a small model. This is a large download; do it on good Wi-Fi.", command: "ollama pull llama3.2" }
+    - { text: "Ask it a question. Type `/bye` to leave.", command: "ollama run llama3.2 \"In two sentences, what is a language model?\"" }
+    - { text: "List the models on your machine.", command: "ollama list" }
+    - { text: "Open LM Studio, search for a small model, download it and send one chat message. If you get a reply, LM Studio works." }
+    - { text: "Stuck? Note the error message and email the contact on the [Contact page](/contact/) before the day." }

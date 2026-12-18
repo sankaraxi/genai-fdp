@@ -1,0 +1,23 @@
+---
+// Small file-type icons (inline SVG, decorative). Shape differs per type so it is not colour-only.
+interface Props { type: string }
+const { type } = Astro.props;
+const marks: Record<string, string> = {
+  slides: '<rect x="4.5" y="6" width="7" height="4.5" />',
+  pdf: '<path d="M4.5 7h7M4.5 9.5h7M4.5 12h4" />',
+  doc: '<path d="M4.5 7h7M4.5 9.5h7M4.5 12h7" />',
+  notes: '<path d="M4.5 7h7M4.5 9.5h5" />',
+  code: '<path d="M7 7 4.5 9.5 7 12M9.500 7 12 9.500 9.500 12" />',
+  video: '<path d="M6.500 7v5l4-2.500Z" />',
+  github: '<circle cx="5.500" cy="6.500" r="1"/><circle cx="5.500" cy="12.500" r="1"/><circle cx="10.500" cy="8.500" r="1"/><path d="M5.500 7.500v4M5.500 11c0-2 5-1 5-2.500" />',
+  dataset: '<path d="M4.500 7h7M4.500 9.500h7M4.500 12h7M7 6v7M9.500 6v7" />',
+  link: '<path d="M6 12.500 11 7.500M7.500 7.500H11V11" />',
+  tool: '<circle cx="8" cy="9.500" r="2.500"/><path d="M8 5.500v1M8 12.500v1M4.500 9.500h1M10.500 9.500h1" />',
+};
+const mark = marks[type] ?? marks.doc;
+---
+<svg class="ficon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3.500 1.500h6l3 3v10h-9Z" />
+  <path d="M9.500 1.500v3h3" />
+  <Fragment set:html={mark} />
+</svg>

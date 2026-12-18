@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import InfoTable from '../components/InfoTable.astro';
+import ScheduleTable from '../components/ScheduleTable.astro';
+import CurriculumTable from '../components/CurriculumTable.astro';
+import PeopleList from '../components/PeopleList.astro';
+import CoursesTable from '../components/CoursesTable.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import FaqList from '../components/FaqList.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import { config, url } from '../lib/config';
+import { one } from '../lib/data';
+import { inlineMd } from '../lib/text';
+import { verb } from '../lib/wording';
+import { fmt12 } from '../lib/time';
+const prog = (await one('programme')).data;
+const prereq = (await one('prerequisites')).data;
+const s = config.sections;
+---
+<Base>
+  <TitleBlock />
+
+  <h2 id="info">Programme info <a class="full" href={url('/programme/')}>full page</a></h2>
+  <InfoTable />
+
+  {s.programme && <>
+    <h2 id="about">About the programme <a class="full" href={url('/programme/')}>full page</a></h2>
+    <p class="lead" set:html={inlineMd(prog.about)} />
+    <h3>Learning outcomes</h3>
+    <p>By the end of the day, {config.status === 'completed' ? 'participants were able to' : 'participants will be able to'}:</p>
+    <ul>{prog.outcomes.map((o) => <li set:html={inlineMd(o)} />)}</ul>
+  </>}
+
+  {s.schedule && <>
+    <h2 id="schedule">Schedule <a class="full" href={url('/schedule/')}>full page</a></h2>
+    <p class="ui small muted">{config.event.timezone}. {fmt12(config.event.startTime)} to {fmt12(config.event.endTime)}. Rows marked Hands-on need a laptop.</p>
+    <ScheduleTable />
+  </>}
+
+  {s.curriculum && <>
+    <h2 id="curriculum">Curriculum <a class="full" href={url('/curriculum/')}>full page</a></h2>
+    <CurriculumTable full={false} />
+  </>}
+
+  {s.prerequisites && <>
+    <h2 id="prerequisites">Prerequisites <a class="full" href={url('/prerequisites/')}>full page</a></h2>
+    <p>Bring a laptop and install a few free tools before the day. The short list:</p>
+    <ul>
+      {prereq.groups.map((g) => <li><strong>{g.title}:</strong> {g.items.filter((i) => !i.optional).slice(0, 3).map((i) => i.text.replace(/[*`]/g, '').replace(/\.$/, '')).join('; ')}.</li>)}
+    </ul>
+    <p>Use the <a href={url('/prerequisites/')}>interactive checklist</a> to tick items off.</p>
+  </>}
+
+  {s.courses && <>
+    <h2 id="courses">Suggested courses <a class="full" href={url('/courses/')}>full page</a></h2>
+    <p>Free or low-cost courses for the weeks after the programme.</p>
+    <CoursesTable limit={5} />
+  </>}
+
+  {s.contact && <>
+    <h2 id="contact">Contact <a class="full" href={url('/contact/')}>full page</a></h2>
+    <ContactBlock />
+  </>}
+
+  {s.faq && <>
+    <h2 id="faq">FAQ <a class="full" href={url('/faq/')}>full page</a></h2>
+    <FaqList />
+  </>}
+  <script>import '../scripts/schedule.ts';</script>
+</Base>

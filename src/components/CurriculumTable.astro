@@ -1,0 +1,38 @@
+---
+import { url } from '../lib/config';
+import { getSessions, getSchedule } from '../lib/data';
+import { getAllResources } from '../lib/resources';
+import { fmtDuration } from '../lib/time';
+import ResourceLinks from './ResourceLinks.astro';
+interface Props { full?: boolean }
+const { full = true } = Astro.props;
+const [sessions, rows, resources] = await Promise.all([getSessions(), getSchedule(), getAllResources()]);
+const minutes = (id: string, explicit?: number) => explicit ?? rows.find((r) => r.session?.id === id)?.minutes;
+---
+<div class="table-wrap tall" role="region" aria-label="Curriculum table, scrolls sideways on small screens" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">#</th><th scope="col">Session</th><th scope="col">Duration</th>
+        {full && <th scope="col">Topics</th>}<th scope="col">Type</th>
+        {full && <th scope="col">Materials</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {sessions.map((s) => {
+        const m = minutes(s.id, s.data.duration);
+        const mats = resources.filter((r) => r.session === s.id);
+        return (
+          <tr>
+            <td class="num">{s.data.order}</td>
+            <td><a href={url(`/curriculum/${s.id}/`)}>{s.data.title}</a></td>
+            <td class="num">{m ? fmtDuration(m) : '-'}</td>
+            {full && <td><ul>{s.data.topics.map((t) => <li>{t}</li>)}</ul></td>}
+            <td>{s.data.hands_on ? <span class="tag hands">Hands-on</span> : <span class="tag">Lecture</span>}</td>
+            {full && <td><ResourceLinks items={mats.slice(0, 4)} />{mats.length > 4 && <a class="small" href={url(`/curriculum/${s.id}/#resources`)}>all {mats.length} items</a>}</td>}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

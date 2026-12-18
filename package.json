@@ -1,0 +1,33 @@
+{
+  "name": "fdp-learning-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable static learning portal for a one-day Faculty Development Programme.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs",
+    "new:session": "node scripts/new-session.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.1",
+    "pagefind": "1.6.0",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/qrcode": "1.5.6",
+    "playwright": "1.66.0",
+    "typescript": "7.0.2"
+  }
+}

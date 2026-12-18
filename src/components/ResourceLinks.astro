@@ -1,0 +1,22 @@
+---
+import FileIcon from './FileIcon.astro';
+import { TYPE_LABEL, type Resource } from '../lib/resources';
+interface Props { items: Resource[]; showDesc?: boolean; compact?: boolean }
+const { items, showDesc = false } = Astro.props;
+---
+{items.length === 0 ? <span class="muted">None yet</span> : (
+  <ul class="res-links">
+    {items.map((r) => (
+      <li>
+        <FileIcon type={r.type} />
+        <span>
+          <a href={r.href} {...(r.external ? { rel: 'noopener', target: '_blank' } : {})}>{r.title}</a>
+          {r.verify && <span class="verify" title="Not yet verified by a human">[VERIFY]</span>}
+          {r.viewHref && r.downloadHref && r.href !== r.downloadHref && <> <a class="small" href={r.downloadHref} download>(download)</a></>}
+          {r.viewHref && r.href === r.downloadHref && <> <a class="small" href={r.viewHref}>(view PDF)</a></>}
+          {showDesc && r.description && <span class="desc"> &ndash; {r.description}</span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+)}

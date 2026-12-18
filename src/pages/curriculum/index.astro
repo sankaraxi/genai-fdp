@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CurriculumTable from '../../components/CurriculumTable.astro';
+import { getSessions } from '../../lib/data';
+const sessions = await getSessions();
+const hands = sessions.filter((s) => s.data.hands_on).length;
+---
+<Base title="Curriculum" description="The sessions of the programme, with topics and materials.">
+  <PageHead title="Curriculum" lede={`${sessions.length} sessions, ${hands} with a hands-on activity.`} />
+  <p>Each session has its own page with objectives, lesson notes, a practical activity (where marked) and resources.</p>
+  <CurriculumTable full />
+</Base>

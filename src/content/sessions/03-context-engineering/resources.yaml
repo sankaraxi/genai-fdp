@@ -1,0 +1,5 @@
+items:
+  - { type: link, title: "Effective context engineering for AI agents (Anthropic)", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", description: "Engineering article on choosing what goes into a model's context.", when: before }
+  - { type: link, title: "Context windows (Claude docs)", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", description: "Official explanation of context windows and how they fill up.", when: during }
+  - { type: link, title: "Prompt Engineering Guide", url: "https://www.promptingguide.ai/", description: "Techniques and examples, including structuring prompts.", when: after }
+  - { type: link, title: "Prompt engineering overview (Claude docs)", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview", description: "Includes guidance on structuring prompts with tags.", when: after }

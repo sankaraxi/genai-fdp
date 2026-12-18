@@ -1,0 +1,6 @@
+items:
+  - { type: link, title: "Hugging Face model hub", url: "https://huggingface.co/models", description: "Browse open models by task, size and licence.", when: during }
+  - { type: link, title: "Ollama model library", url: "https://ollama.com/library", description: "Models you can run with Ollama.", when: during }
+  - { type: link, title: "Vision with Claude (docs)", url: "https://platform.claude.com/docs/en/build-with-claude/vision", description: "An example of how a multimodal model accepts images.", when: after }
+  - { type: link, title: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course/chapter1/1", description: "Free course on working with language models.", when: after }
+  - { type: link, title: "Context windows (Claude docs)", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", description: "Why input length matters when choosing a model.", when: after }

@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { url } from '../../../lib/config';
+import { getSessions } from '../../../lib/data';
+
+export async function getStaticPaths() {
+  const sessions = await getSessions();
+  const pages = await getCollection('sessionPages');
+  return pages.flatMap((p) => {
+    const [slug, page] = p.id.split('/');
+    const session = sessions.find((s) => s.id === slug);
+    return session ? [{ params: { slug, page }, props: { entry: p, session } }] : [];
+  });
+}
+const { entry, session } = Astro.props;
+const { Content } = await render(entry);
+const back = url(`/curriculum/${session.id}/`);
+---
+<Base title={`${entry.data.title} | Session ${session.data.order}`} description={session.data.summary}>
+  <p class="ui small" style="margin-top:1.25rem"><a href={back}>&larr; Session {session.data.order}: {session.data.title}</a></p>
+  <h1 class="page-title" style="margin-top:0.25rem">{entry.data.title}</h1>
+  <div class="prose"><Content /></div>
+  <p class="ui small" style="margin-top:2rem"><a href={back}>&larr; Back to Session {session.data.order}</a></p>
+</Base>

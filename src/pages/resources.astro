@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FileIcon from '../components/FileIcon.astro';
+import { getSessions } from '../lib/data';
+import { getAllResources, TYPE_LABEL } from '../lib/resources';
+import { url } from '../lib/config';
+const [sessions, all] = await Promise.all([getSessions(), getAllResources()]);
+const types = [...new Set(all.map((r) => r.type))];
+const after = all.filter((r) => r.when === 'after');
+---
+<Base title="Resources" description="Central library of slides, notes, code, datasets and links, grouped by session.">
+  <PageHead title="Resources" lede={`${all.length} items across ${sessions.length} sessions. Everything stays open after the programme.`} />
+  <div class="controls no-print" data-res-controls data-js>
+    <label>Search <input type="search" id="res-q" placeholder="title or keyword" /></label>
+    <label>Type <select id="res-type"><option value="">All</option>{types.map((t) => <option value={t}>{TYPE_LABEL[t]}</option>)}</select></label>
+    <label>When <select id="res-when"><option value="">Any</option><option value="before">Before</option><option value="during">During</option><option value="after">After</option></select></label>
+    <span class="muted" id="res-count" aria-live="polite"></span>
+  </div>
+  <div class="table-wrap tall" role="region" aria-label="Resource library, scrolls sideways on small screens" tabindex="0">
+    <table id="res-table">
+      <thead><tr><th scope="col">Session</th><th scope="col">Type</th><th scope="col">Resource</th><th scope="col">When</th></tr></thead>
+      <tbody>
+        {sessions.flatMap((s) => all.filter((r) => r.session === s.id).map((r) => (
+          <tr data-type={r.type} data-when={r.when ?? ''} data-text={`${r.title} ${r.description ?? ''} ${s.data.title} ${TYPE_LABEL[r.type]}`.toLowerCase()}>
+            <td><a href={url(`/curriculum/${s.id}/`)}>{s.data.order}. {s.data.title}</a></td>
+            <td style="white-space:nowrap"><FileIcon type={r.type} /> {TYPE_LABEL[r.type]}</td>
+            <td>
+              <a href={r.href} {...(r.external ? { rel: 'noopener', target: '_blank' } : {})}>{r.title}</a>
+              {r.verify && <span class="verify">[VERIFY]</span>}
+              {r.viewHref && r.downloadHref && r.href !== r.downloadHref && <> <a class="small" href={r.downloadHref} download>(download)</a></>}
+              {r.viewHref && r.href === r.downloadHref && <> <a class="small" href={r.viewHref}>(view PDF)</a></>}
+              {r.description && <><br /><span class="muted small">{r.description}</span></>}
+            </td>
+            <td>{r.when ? r.when[0].toUpperCase() + r.when.slice(1) : '-'}</td>
+          </tr>
+        )))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="after">After the FDP</h2>
+  <p>Follow-up reading and practice for the weeks after the programme. More in <a href={url('/courses/')}>suggested courses</a>.</p>
+  {after.length === 0 ? <p class="muted">Nothing marked "after" yet. Set <code>when: after</code> on a resource.</p> : (
+    <ul class="res-links" style="padding-left:0">
+      {after.map((r) => (
+        <li><FileIcon type={r.type} /><span><a href={r.href} {...(r.external ? { rel: 'noopener', target: '_blank' } : {})}>{r.title}</a>{r.verify && <span class="verify">[VERIFY]</span>} <span class="muted small">(Session {sessions.find((s) => s.id === r.session)?.data.order})</span></span></li>
+      ))}
+    </ul>
+  )}
+  <script>import '../scripts/resources.ts';</script>
+</Base>

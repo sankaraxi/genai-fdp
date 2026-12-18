@@ -1,0 +1,21 @@
+# Schedule. Times are 24-hour and quoted. Duration is computed (end minus start), never typed.
+# A row either points to a session by its `order` number (title and type come from the session),
+# or has its own `title` and `type` (registration | inauguration | lecture | hands-on | break | lunch | closing | other).
+rows:
+  - { start: "08:30", end: "09:00", type: registration, title: "Registration and tea" }
+  - { start: "09:00", end: "09:20", type: inauguration, title: "Welcome and inauguration", note: "Programme overview" }
+  - { start: "09:20", end: "09:50", session: 1 }
+  - { start: "09:50", end: "10:20", session: 2 }
+  - { start: "10:20", end: "10:35", type: break, title: "Tea break" }
+  - { start: "10:35", end: "11:05", session: 3 }
+  - { start: "11:05", end: "11:30", session: 4 }
+  - { start: "11:30", end: "12:00", session: 5 }
+  - { start: "12:00", end: "12:30", session: 6 }
+  - { start: "12:30", end: "13:15", type: lunch, title: "Lunch" }
+  - { start: "13:15", end: "13:50", session: 7 }
+  - { start: "13:50", end: "14:20", session: 8 }
+  - { start: "14:20", end: "14:50", session: 9 }
+  - { start: "14:50", end: "15:05", type: break, title: "Tea break" }
+  - { start: "15:05", end: "15:35", session: 10 }
+  - { start: "15:35", end: "16:10", session: 11 }
+  - { start: "16:10", end: "16:30", type: closing, title: "Feedback, Q&A and closing" }

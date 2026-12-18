@@ -1,0 +1,29 @@
+---
+import { one } from '../lib/data';
+import { config } from '../lib/config';
+import Placeholder from './Placeholder.astro';
+const c = (await one('contact')).data;
+const e = config.event;
+---
+{c.intro && <p>{c.intro}</p>}
+<div class="table-wrap">
+  <table class="info">
+    <tbody>
+      {c.people.map((p) => (
+        <tr>
+          <th scope="row"><Placeholder text={p.name} /><br /><span class="muted" style="font-weight:400">{p.role}</span></th>
+          <td>
+            {p.email && <>Email: <a href={`mailto:${p.email}`}><Placeholder text={p.email} /></a><br /></>}
+            {p.phone && <>Phone: <Placeholder text={p.phone} /></>}
+          </td>
+        </tr>
+      ))}
+      <tr>
+        <th scope="row">Venue</th>
+        <td>
+          <Placeholder text={e.venue} />{e.venueAddress && <>, <Placeholder text={e.venueAddress} /></>}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

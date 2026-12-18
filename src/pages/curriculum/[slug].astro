@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResourceLinks from '../../components/ResourceLinks.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { render } from 'astro:content';
+import { config, url } from '../../lib/config';
+import { getSessions, getSchedule, findPerson } from '../../lib/data';
+import { getAllResources } from '../../lib/resources';
+import { fmtDuration, fmt12 } from '../../lib/time';
+
+export async function getStaticPaths() {
+  const sessions = await getSessions();
+  return sessions.map((s, i) => ({ params: { slug: s.id }, props: { entry: s, prev: sessions[i - 1], next: sessions[i + 1] } }));
+}
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const rows = await getSchedule();
+const row = rows.find((r) => r.session?.id === entry.id);
+const minutes = d.duration ?? row?.minutes;
+const speaker = await findPerson(d.speaker);
+const all = await getAllResources();
+const mine = all.filter((r) => r.session === entry.id);
+const groups = [
+  ['before', 'Before the session'], ['during', 'During the session'], ['after', 'After the session'], [undefined, 'Other resources'],
+] as const;
+const hasWhen = mine.some((r) => r.when);
+const prereqSessions = (await getSessions()).filter((s) => d.prerequisites.includes(s.id) || d.prerequisites.includes(String(s.data.order)));
+---
+<Base title={`Session ${d.order}: ${d.title}`} description={d.summary}>
+  <p class="ui small" style="margin-top:1.25rem"><a href={url('/curriculum/')}>&larr; Curriculum</a></p>
+  <h1 class="page-title" style="margin-top:0.25rem">Session {d.order}: {d.title}</h1>
+  <p class="session-meta">
+    {minutes ? fmtDuration(minutes) : 'Duration to be set'}
+    {row && <> &middot; {fmt12(row.start)} to {fmt12(row.end)}</>}
+    &middot; {d.hands_on ? <span class="tag hands">Hands-on</span> : <span class="tag">Lecture</span>}
+  </p>
+  <p class="lead">{d.summary}</p>
+
+  <h2>Objectives</h2>
+  <ul>{d.objectives.map((o) => <li>{o}</li>)}</ul>
+
+  <h2>Topics</h2>
+  <ul>{d.topics.map((t) => <li>{t}</li>)}</ul>
+  {prereqSessions.length > 0 && <p class="small">Helpful first: {prereqSessions.map((s, i) => <>{i > 0 && ', '}<a href={url(`/curriculum/${s.id}/`)}>Session {s.data.order}</a></>)}.</p>}
+
+  <h2>Lesson notes</h2>
+  <div class="prose"><Content /></div>
+
+  <h2 id="resources">Resources</h2>
+  {mine.length === 0 && <p class="muted">No resources yet. Add them to <code>resources.yaml</code> in this session's folder, or drop files in <code>public/files/{entry.id}/</code>.</p>}
+  {hasWhen
+    ? groups.map(([w, label]) => {
+        const items = mine.filter((r) => r.when === w);
+        return items.length ? <><h3>{label}</h3><ResourceLinks items={items} showDesc /></> : null;
+      })
+    : mine.length > 0 && <ResourceLinks items={mine} showDesc />}
+
+  {config.progress.enabled && (
+    <div class="complete-box no-print">
+      <label><input type="checkbox" id="mark-complete" data-session={entry.id} /> Mark as complete</label>
+      <span class="small muted" id="mark-msg" aria-live="polite"></span>
+    </div>
+  )}
+
+  <nav class="pager" aria-label="Session navigation">
+    <div>{prev && <><small>Previous</small><a href={url(`/curriculum/${prev.id}/`)}>&larr; {prev.data.order}. {prev.data.title}</a></>}</div>
+    <div class="next">{next && <><small>Next</small><a href={url(`/curriculum/${next.id}/`)}>{next.data.order}. {next.data.title} &rarr;</a></>}</div>
+  </nav>
+  <script>import '../../scripts/session.ts';</script>
+</Base>

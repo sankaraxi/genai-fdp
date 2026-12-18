@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { config, url, qrTarget } from '../lib/config';
+import { qrSvg } from '../lib/qr';
+import { fmtDate, fmt12 } from '../lib/time';
+const svg = await qrSvg(`QR code linking to ${qrTarget}`);
+const e = config.event;
+const label = config.site.shortUrlLabel || qrTarget.replace(/^https?:\/\//, '');
+---
+<Base title="QR code" description="Printable QR code poster for the programme site.">
+  <div class="poster">
+    <h1>{config.programme.title}</h1>
+    <p class="lead">{fmtDate(e.date)} &middot; {fmt12(e.startTime)} to {fmt12(e.endTime)}<br />{config.institution.name}{config.institution.department && <>, {config.institution.department}</>}</p>
+    <div set:html={svg} />
+    <p class="lead">Scan for schedule, notes and resources</p>
+    <p class="shorturl">{label}</p>
+  </div>
+  <style is:global>@page { size: A4; margin: 15mm; } @media print { .poster svg { width: 14cm; } .poster h1 { font-size: 26pt; } .shorturl { font-size: 18pt; } }</style>
+</Base>

@@ -1,0 +1,93 @@
+# =====================================================================
+# site.config.yaml  -  the ONE file that brands the whole portal.
+# Edit values here; no code changes are needed for a new FDP.
+# Anything in [square brackets] is a placeholder to replace.
+# =====================================================================
+
+# Short id. Used to name saved progress in the browser. Change per FDP.
+id: fdp-genai-2026
+
+programme:
+  title: "Applied Generative AI: Tools, Techniques & Agentic AI Workflows"
+  shortTitle: "Applied Generative AI FDP"
+  subtitle: "One-day Faculty Development Programme"
+  description: "Learning portal for the one-day Faculty Development Programme on applied generative AI: schedule, curriculum, practical activities, resources and courses."
+
+institution:
+  name: "GenAI Horizontal"
+  department: "School of Innovation"
+  url: "https://www.kgkite.ac.in"          # [REPLACE] institution website
+  # Logos are shown in the title block. Put files in public/logos/.
+  logos:
+    - src: "logos/KiTE.png"
+      alt: "KGiSL Educational Institutions (logo placeholder)"
+      href: "https://www.kgkite.ac.in"
+    - src: "logos/SOI.png"
+      alt: "School of Innovation (logo placeholder)"
+      href: "https://www.kgkite.ac.in"
+
+banner: null    # optional: "images/banner.jpg" (file in public/). Leave null for none.
+
+event:
+  date: 2026-12-19                    # YYYY-MM-DD
+  startTime: "08:30"                  # 24-hour
+  endTime: "16:30"
+  timezone: "Asia/Kolkata"
+  venue: "Seminar Hall, IT Tower 1, 5th Floor, Wing A"
+  venueAddress: ""
+  mapUrl: ""                          # [REPLACE] a Google Maps link; leave empty to hide
+  audience: "Faculty from KiTE engineering departments"
+  mode: "In person"
+
+# upcoming | live | completed. Switching to "completed" changes wording to
+# past tense and keeps every resource open.
+status: upcoming
+statusLine:
+  upcoming: "Registration open"
+  live: "The programme is under way. Today's schedule is highlighted below."
+  completed: "Materials remain available after the programme."
+
+registrationUrl: ""                   # [REPLACE] optional registration form link
+
+theme:
+  accent: "#3730a3"                   # link colour, deep indigo (light theme)
+  accentDark: "#a5b4fc"               # link colour for dark theme
+  defaultTheme: light                 # light | dark
+
+social:
+  - label: "Institution website"
+    url: "https://example.edu"        # [REPLACE]
+  # - label: "LinkedIn"
+  #   url: "https://www.linkedin.com/"
+
+# Feedback form. provider: google-forms | tally | formspree | none
+feedback:
+  provider: none
+  embedUrl: ""      # the embeddable URL, e.g. Google Form "Send > Embed" src
+  openUrl: ""       # the normal share link, used for "open in new tab"
+  height: 900
+
+progress:
+  enabled: true     # false hides every progress control
+
+site:
+  url: "https://applied-genai.vercel.app"   # [REPLACE] used for QR code, sitemap, Open Graph
+  base: "/"                      # "/" for a custom domain or Netlify; "/repo-name" on GitHub Pages
+  qrUrl: ""                                # optional: short URL to encode in the QR (defaults to site url + base)
+  shortUrlLabel: ""                        # optional: text shown under the poster QR, e.g. "bit.ly/fdp-genai"
+
+footer: "Organised by GenAI Horizontal, School of Innovation."
+
+# Turn whole sections on or off. Off sections disappear from the top bar and home page.
+sections:
+  programme: true
+  schedule: true
+  curriculum: true
+  prerequisites: true
+  resources: true
+  courses: true
+  team: true
+  contact: true
+  feedback: true
+  faq: true
+  qr: true

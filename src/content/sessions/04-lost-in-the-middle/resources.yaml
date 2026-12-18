@@ -1,0 +1,5 @@
+items:
+  - { type: link, title: "Lost in the Middle: How Language Models Use Long Contexts (Liu et al., 2023), arXiv", url: "https://arxiv.org/abs/2307.03172", description: "The original paper. Read the abstract and the figures.", when: before }
+  - { type: link, title: "Lost in the Middle (TACL 2024 version), ACL Anthology", url: "https://aclanthology.org/2024.tacl-1.9/", description: "Published version of the paper.", when: before }
+  - { type: github, title: "nelson-liu/lost-in-the-middle (code and data)", url: "https://github.com/nelson-liu/lost-in-the-middle", description: "Code and data released with the paper.", when: after }
+  - { type: link, title: "Context windows (Claude docs)", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", description: "How context fills up in practice.", when: after }

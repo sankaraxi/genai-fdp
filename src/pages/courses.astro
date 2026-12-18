@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CoursesTable from '../components/CoursesTable.astro';
+import { one } from '../lib/data';
+const items = (await one('courses')).data.items;
+const checked = items.map((i) => i.checked).filter(Boolean).sort().pop();
+---
+<Base title="Suggested courses" description="Courses and self-study material for the weeks after the programme.">
+  <PageHead title="Suggested courses" lede="Reputable, publicly available courses. Filter by topic." />
+  <p>Course pages change. Links were checked to load{checked ? ` on ${checked}` : ''}; confirm the current price, level and duration on the provider's page before you enrol.</p>
+  <CoursesTable filter />
+  <script>import '../scripts/courses.ts';</script>
+</Base>

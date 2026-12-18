@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getEntry, render } from 'astro:content';
+import { config, url } from '../lib/config';
+import { inlineMd } from '../lib/text';
+import { getSessions } from '../lib/data';
+import { verb } from '../lib/wording';
+const entry = await getEntry('programme', 'main');
+if (!entry) throw new Error('programme.md missing');
+const { Content } = await render(entry);
+const p = entry.data;
+const sessions = await getSessions();
+---
+<Base title="The programme" description={p.purpose}>
+  <PageHead title="The programme" lede={config.programme.title} />
+  <h2>Purpose</h2>
+  <p class="lead" set:html={inlineMd(p.purpose)} />
+  <h2>Scope</h2>
+  <p>The programme {verb.cover} these areas:</p>
+  <ul>{p.scope.map((x) => <li set:html={inlineMd(x)} />)}</ul>
+  <h2>Expected learning outcomes</h2>
+  <ul>{p.outcomes.map((x) => <li set:html={inlineMd(x)} />)}</ul>
+  <h2>Topics covered</h2>
+  <ol>{sessions.map((s) => <li><a href={url(`/curriculum/${s.id}/`)}>{s.data.title}</a>: {s.data.summary}</li>)}</ol>
+  <h2>What you will have by the end</h2>
+  <ul>{p.achieve.map((x) => <li set:html={inlineMd(x)} />)}</ul>
+  <div class="prose"><Content /></div>
+</Base>

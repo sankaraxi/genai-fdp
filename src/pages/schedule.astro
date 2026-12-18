@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ScheduleTable from '../components/ScheduleTable.astro';
+import { config, url } from '../lib/config';
+import { fmtDateLong, fmt12 } from '../lib/time';
+---
+<Base title="Schedule" description={`Schedule for ${config.programme.title}`}>
+  <PageHead title="Schedule" lede={`${fmtDateLong(config.event.date)}, ${fmt12(config.event.startTime)} to ${fmt12(config.event.endTime)} (${config.event.timezone})`} /> 
+  <p>On the day of the programme the current row is highlighted using the {config.event.timezone} clock. Durations are worked out from the start and end times. The left bar marks hands-on sessions: bring your laptop.</p>
+  <ScheduleTable filter />
+  <script>import '../scripts/schedule.ts';</script>
+</Base>

@@ -1,0 +1,6 @@
+items:
+  - { type: link, title: "Prompt engineering overview (Claude docs)", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview", description: "Official guide to writing effective prompts.", when: before }
+  - { type: link, title: "Prompt Engineering Guide", url: "https://www.promptingguide.ai/", description: "Community guide with techniques and examples.", when: after }
+  - { type: github, title: "Anthropic educational courses", url: "https://github.com/anthropics/courses", description: "Open notebooks on prompting. Needs a little Python.", when: after }
+  - { type: link, title: "Chain-of-Thought Prompting (Wei et al., 2022)", url: "https://arxiv.org/abs/2201.11903", description: "Paper on step-by-step reasoning prompts. Technical.", when: after }
+  - { type: link, title: "ChatGPT Prompt Engineering for Developers (DeepLearning.AI)", url: "https://www.deeplearning.ai/courses/chatgpt-prompt-eng", description: "Short course on prompting fundamentals.", when: after }

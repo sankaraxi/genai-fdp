@@ -1,0 +1,33 @@
+---
+import { config, url, qrTarget } from '../lib/config';
+import { qrSvg } from '../lib/qr';
+import { fmtDate, fmt12 } from '../lib/time';
+import { statusLine } from '../lib/wording';
+import Placeholder from './Placeholder.astro';
+const svg = config.sections.qr ? await qrSvg(`QR code linking to ${qrTarget}`) : '';
+const e = config.event;
+---
+<div class="title-block">
+  <div>
+    <h1>{config.programme.title}</h1>
+    <p class="subtitle">
+      <strong>{fmtDate(e.date)}</strong> &middot; <Placeholder text={e.venue} /> &middot; {fmt12(e.startTime).replace(':00', '')} to {fmt12(e.endTime).replace(':00', '')}
+      <br />{config.programme.subtitle},  hosted by {config.institution.name}{config.institution.department && <>, {config.institution.department}</>}
+    </p>
+    {config.institution.logos.length > 0 && (
+      <div class="logos">
+        {config.institution.logos.map((l) => {
+          const img = <img src={url(`/${l.src}`)} alt={l.alt} height="48" />;
+          return l.href ? <a href={l.href} rel="noopener">{img}</a> : img;
+        })}
+      </div>
+    )}
+  </div>
+  {svg && (
+    <div class="qr">
+      <a href={url('/qr/')} aria-label="Open printable QR code page" set:html={svg} />
+      <span>Scan for this site</span>
+    </div>
+  )}
+</div>
+{config.banner && <img class="banner" src={url(`/${config.banner}`)} alt="" />}

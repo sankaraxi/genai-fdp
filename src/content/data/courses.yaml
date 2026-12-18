@@ -1,0 +1,83 @@
+# Every URL below was loaded and the course title confirmed on the date in `checked`.
+# Level and duration are given only where the provider's page states them; otherwise they are left out.
+items:
+  - provider: "University of Helsinki / MinnaLearn"
+    title: "Elements of AI"
+    url: "https://www.elementsofai.com/"
+    level: "Introductory (no programming or complicated maths required)"
+    topics: [Fundamentals]
+    description: "Free introduction to AI for non-experts, from the University of Helsinki and MinnaLearn."
+    sessions: [1]
+    checked: "2026-12-15"
+  - provider: "DeepLearning.AI"
+    title: "Generative AI for Everyone"
+    url: "https://www.deeplearning.ai/courses/generative-ai-for-everyone"
+    level: "Introductory, non-technical"
+    topics: [Fundamentals, Prompting]
+    description: "What generative AI can and cannot do, real-world examples, and its impact on business and society."
+    sessions: [1, 2]
+    checked: "2026-12-15"
+  - provider: "DeepLearning.AI"
+    title: "ChatGPT Prompt Engineering for Developers"
+    url: "https://www.deeplearning.ai/courses/chatgpt-prompt-eng"
+    topics: [Prompting, Coding]
+    description: "Fundamentals of prompting, and using an LLM to summarise, infer, transform and expand text."
+    sessions: [2]
+    checked: "2026-12-15"
+  - provider: "Google"
+    title: "Google AI Essentials"
+    url: "https://grow.google/ai-essentials/"
+    level: "Introductory (no experience required)"
+    topics: [Fundamentals, Prompting, Productivity]
+    description: "Foundations of AI and using AI tools to boost productivity, from Google."
+    sessions: [1, 2, 10]
+    checked: "2026-12-15"
+  - provider: "Anthropic"
+    title: "Claude Academy"
+    url: "https://academy.claude.com/"
+    topics: [Fundamentals, Prompting]
+    description: "Free AI education from Anthropic on how AI works and how to get more from Claude."
+    sessions: [2, 3, 7]
+    checked: "2026-12-15"
+  - provider: "Anthropic"
+    title: "Anthropic's educational courses (GitHub)"
+    url: "https://github.com/anthropics/courses"
+    topics: [Prompting]
+    description: "Open course notebooks maintained by Anthropic. Needs a little Python."
+    sessions: [2, 3]
+    checked: "2026-12-15"
+  - provider: "Hugging Face"
+    title: "LLM Course"
+    url: "https://huggingface.co/learn/llm-course/chapter1/1"
+    topics: [LLMs, Local models]
+    description: "Free course on working with large language models and the Hugging Face ecosystem."
+    sessions: [5, 6]
+    checked: "2026-12-15"
+  - provider: "Hugging Face"
+    title: "AI Agents Course"
+    url: "https://huggingface.co/learn/agents-course/unit0/introduction"
+    topics: [Agents]
+    description: "Free course introducing AI agents, with units and practical exercises."
+    sessions: [11]
+    checked: "2026-12-15"
+  - provider: "Harvard (CS50)"
+    title: "CS50's Introduction to Artificial Intelligence with Python"
+    url: "https://cs50.harvard.edu/ai/"
+    topics: [Fundamentals]
+    description: "Concepts and algorithms at the foundation of modern AI. Needs Python."
+    sessions: [1]
+    checked: "2026-12-15"
+  - provider: "Stanford"
+    title: "CS224N: Natural Language Processing with Deep Learning"
+    url: "https://web.stanford.edu/class/cs224n/"
+    topics: [LLMs]
+    description: "Graduate course page with lectures and materials on NLP and language models. Technical."
+    sessions: [3, 4, 6]
+    checked: "2026-12-15"
+  - provider: "MIT"
+    title: "6.S191: Introduction to Deep Learning"
+    url: "https://introtodeeplearning.com/"
+    topics: [Fundamentals]
+    description: "MIT's introductory course on deep learning methods and applications. Technical."
+    sessions: [1]
+    checked: "2026-12-15"

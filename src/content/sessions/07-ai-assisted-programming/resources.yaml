@@ -1,0 +1,6 @@
+items:
+  - { type: link, title: "Claude Code quickstart", url: "https://code.claude.com/docs/en/quickstart", description: "Official install and first-session guide.", when: during }
+  - { type: link, title: "Claude Code overview", url: "https://code.claude.com/docs/en/overview", description: "What Claude Code is and where it runs.", when: before }
+  - { type: tool, title: "OpenCode docs", url: "https://opencode.ai/docs/", description: "Official documentation for the OpenCode coding agent.", when: during, verify: true }
+  - { type: github, title: "OpenCode on GitHub (anomalyco/opencode)", url: "https://github.com/anomalyco/opencode", description: "Open-source repository; README has install options.", when: after }
+  - { type: link, title: "AI-assisted coding in VS Code (Copilot overview)", url: "https://code.visualstudio.com/docs/copilot/overview", description: "Example of an AI-powered editor experience.", when: after }

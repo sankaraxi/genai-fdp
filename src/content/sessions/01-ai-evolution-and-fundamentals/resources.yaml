@@ -1,0 +1,6 @@
+items:
+  - { type: link, title: "Elements of AI (University of Helsinki / MinnaLearn)", url: "https://www.elementsofai.com/", description: "Free introduction to AI for non-experts.", when: after }
+  - { type: link, title: "Machine Learning Crash Course (Google)", url: "https://developers.google.com/machine-learning/crash-course", description: "Self-paced introduction to machine learning.", when: after }
+  - { type: link, title: "Attention Is All You Need (Vaswani et al., 2017)", url: "https://arxiv.org/abs/1706.03762", description: "The Transformer paper behind modern language models. Technical.", when: after }
+  - { type: video, title: "But what is a neural network? (3Blue1Brown)", url: "https://www.3blue1brown.com/topics/neural-networks", description: "Visual explanation of neural networks.", when: before }
+  - { type: link, title: "Generative AI for Everyone (DeepLearning.AI)", url: "https://www.deeplearning.ai/courses/generative-ai-for-everyone", description: "Non-technical course on what generative AI can and cannot do.", when: after }

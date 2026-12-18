@@ -1,0 +1,8 @@
+items:
+  - { type: tool, title: "Ollama download", url: "https://ollama.com/download", description: "Installers for macOS, Windows and Linux.", when: before }
+  - { type: tool, title: "LM Studio", url: "https://lmstudio.ai/", description: "Desktop app for running local models.", when: before }
+  - { type: link, title: "Ollama quickstart", url: "https://docs.ollama.com/quickstart", description: "Official getting-started guide.", when: during }
+  - { type: link, title: "LM Studio docs: basics", url: "https://lmstudio.ai/docs/app/basics", description: "Using the app: download, chat, settings.", when: during }
+  - { type: link, title: "LM Studio system requirements", url: "https://lmstudio.ai/docs/app/system-requirements", description: "Hardware and OS notes.", when: before }
+  - { type: link, title: "Ollama model library", url: "https://ollama.com/library", description: "Browse available models and sizes.", when: during }
+  - { type: github, title: "ollama/ollama on GitHub", url: "https://github.com/ollama/ollama", description: "Source, README and API examples.", when: after }

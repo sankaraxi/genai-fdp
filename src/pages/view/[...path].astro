@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/config';
+import { getPdfFiles, viewerPath } from '../../lib/resources';
+export async function getStaticPaths() {
+  const pdfs = await getPdfFiles();
+  return pdfs.map((p) => ({ params: { path: viewerPath(p.file).replace(/^\/view\//, '').replace(/\/$/, '') }, props: p }));
+}
+const { file, title, session } = Astro.props;
+const href = url(`/files/${file.split('/').map(encodeURIComponent).join('/')}`);
+---
+<Base title={title} noindex>
+  <h1 class="page-title">{title}</h1>
+  <p class="ui small"><a href={href} download>Download PDF</a> &middot; <a href={url(`/curriculum/${session}/#resources`)}>Back to session</a> &middot; <a href={href} target="_blank" rel="noopener">Open in new tab</a></p>
+  <object class="viewer" data={href} type="application/pdf" aria-label={title}>
+    <p class="notice">This browser cannot show PDFs inline. <a href={href} download>Download the PDF</a>.</p>
+  </object>
+</Base>

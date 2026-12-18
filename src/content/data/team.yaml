@@ -1,0 +1,20 @@
+# People. Everything in [square brackets] is a placeholder. `slug` lets a session name its speaker.
+# Photos: put a file in public/people/ and set photo: "people/file.jpg".
+groups:
+  - title: Organising committee
+    people:
+      - { slug: chief-patron, name: "[Chief Patron name]", designation: "[Designation]", institution: "KGiSL Educational Institutions", role: "Chief Patron" }
+      - { slug: convenor, name: "Dr. [Convenor name]", designation: "[Designation]", institution: "KGiSL Educational Institutions, School of Innovation", role: "Convenor" }
+      - { slug: coordinator-1, name: "Dr. [Coordinator name]", designation: "[Designation]", institution: "[Institution]", role: "Programme coordinator" }
+  - title: Resource persons
+    people:
+      - { slug: resource-person-1, name: "Dr. [Resource person 1]", designation: "[Designation]", institution: "[Institution]", role: "Sessions 1 to 6 (placeholder assignment)", links: [] }
+      - { slug: resource-person-2, name: "Mr. [Resource person 2]", designation: "[Designation]", institution: "[Institution]", role: "Sessions 7 to 11 (placeholder assignment)", links: [] }
+  - title: Trainers and lab support
+    people:
+      - { slug: trainer-1, name: "[Trainer name]", designation: "[Designation]", institution: "[Institution]", role: "Hands-on trainer" }
+      - { slug: trainer-2, name: "[Trainer name]", designation: "[Designation]", institution: "[Institution]", role: "Hands-on trainer" }
+  - title: Coordinators
+    people:
+      - { slug: coordinator-2, name: "[Coordinator name]", designation: "[Designation]", institution: "[Department]", role: "Registration desk" }
+      - { slug: coordinator-3, name: "[Coordinator name]", designation: "[Designation]", institution: "[Department]", role: "Technical support" }

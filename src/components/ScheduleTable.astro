@@ -1,0 +1,46 @@
+---
+import { url } from '../lib/config';
+import { getSchedule } from '../lib/data';
+import { fmt12 } from '../lib/time';
+interface Props { filter?: boolean; compact?: boolean }
+const { filter = false } = Astro.props;
+const rows = await getSchedule();
+const typeLabel: Record<string, string> = {
+  registration: 'Registration', inauguration: 'Inauguration', lecture: 'Lecture', 'hands-on': 'Hands-on',
+  break: 'Break', lunch: 'Lunch', closing: 'Closing', other: 'Other',
+};
+const present = [...new Set(rows.map((r) => r.type))];
+---
+{filter && (
+  <div class="controls no-print" data-schedule-controls data-js>
+    <label>Show
+      <select id="sched-filter" aria-label="Filter schedule by type">
+        <option value="all">All rows</option>
+        <option value="session">Sessions only</option>
+        {present.map((t) => <option value={t}>{typeLabel[t] ?? t} only</option>)}
+      </select>
+    </label>
+    <span id="now-note" class="muted" aria-live="polite"></span>
+  </div>
+)}
+<div class="table-wrap" role="region" aria-label="Schedule table, scrolls sideways on small screens" tabindex="0">
+  <table class="sched" id="schedule-table">
+    <thead>
+      <tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">Duration</th><th scope="col">Type</th><th scope="col">Session</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class={`row-${r.type}`} data-start={r.start} data-end={r.end} data-type={r.type} data-kind={r.session ? 'session' : 'other'}>
+          <td class="time">{fmt12(r.start)}</td>
+          <td class="time">{fmt12(r.end)}</td>
+          <td class="num">{r.duration}</td>
+          <td><span class={`tag ${r.type === 'hands-on' ? 'hands' : ''}`}>{typeLabel[r.type] ?? r.type}</span></td>
+          <td>
+            {r.session ? <><span class="muted">S{r.session.data.order}.</span> <a href={url(`/curriculum/${r.session.id}/`)}>{r.title}</a></> : r.title}
+            {r.note && <span class="muted"> &ndash; {r.note}</span>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

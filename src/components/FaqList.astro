@@ -1,0 +1,13 @@
+---
+import { one } from '../lib/data';
+import { inlineMd } from '../lib/text';
+const items = (await one('faq')).data.items;
+---
+<div>
+  {items.map((f) => (
+    <details class="faq-item">
+      <summary>{f.q}</summary>
+      <p set:html={inlineMd(f.a)} />
+    </details>
+  ))}
+</div>

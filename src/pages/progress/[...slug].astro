@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { config, url } from '../../lib/config';
+import { getSessions, one } from '../../lib/data';
+// Built only when progress.enabled is true; otherwise no /progress/ page exists at all.
+export function getStaticPaths() {
+  return config.progress.enabled ? [{ params: { slug: undefined } }] : [];
+}
+const sessions = await getSessions();
+const total = (await one('prerequisites')).data.groups.flatMap((g) => g.items).length;
+---
+<Base title="Progress" description="Your progress on this device." noindex>
+  <PageHead title="Your progress" lede="Saved only in this browser." />
+  <p class="callout"><strong>Privacy.</strong> Your progress never leaves this device. There is no account, no server and no tracking. Clearing browser data or switching device loses it, so export a file if you want to keep or move it.</p>
+  <p class="count" id="progress-summary" aria-live="polite"></p><span id="progress-checks" data-total={total} hidden></span>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Session</th><th scope="col">State</th></tr></thead>
+    <tbody>
+      {sessions.map((s) => <tr data-session-row={s.id}><td><a href={url(`/curriculum/${s.id}/`)}>{s.data.order}. {s.data.title}</a></td><td data-state>Not yet</td></tr>)}
+    </tbody>
+  </table></div>
+  <p>Setup checklist: <a href={url('/prerequisites/')}>Prerequisites</a>.</p>
+  <h2>Export, import, reset</h2>
+  <div class="controls">
+    <button type="button" class="btn-plain" id="progress-export">Export JSON</button>
+    <label>Import JSON <input type="file" id="progress-import" accept="application/json,.json" /></label>
+    <button type="button" class="btn-plain" id="progress-reset">Reset all</button>
+  </div>
+  <p id="progress-status" class="ui small" aria-live="polite"></p>
+  <script>import '../../scripts/progress.ts';</script>
+</Base>

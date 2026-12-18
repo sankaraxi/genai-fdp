@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { url } from '../lib/config';
+---
+<Base title="Page not found" noindex>
+  <PageHead title="Page not found" />
+  <p>That page does not exist. Try the <a href={url('/')}>home page</a>, the <a href={url('/curriculum/')}>curriculum</a> or <a href={url('/search/')}>search</a>.</p>
+</Base>

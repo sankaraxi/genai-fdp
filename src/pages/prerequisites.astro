@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PrereqChecklist from '../components/PrereqChecklist.astro';
+import { one } from '../lib/data';
+import { inlineMd } from '../lib/text';
+const p = (await one('prerequisites')).data;
+---
+<Base title="Prerequisites" description="What to prepare before the programme: knowledge, software, accounts and hardware.">
+  <PageHead title="Prerequisites" lede="Tick items as you finish them. Ticks are saved only in this browser." />
+  {p.intro && <p set:html={inlineMd(p.intro)} />}
+  <PrereqChecklist />
+  {p.setupTest && <>
+    <h2 id="test-setup">{p.setupTest.title}</h2>
+    {p.setupTest.intro && <p set:html={inlineMd(p.setupTest.intro)} />}
+    <ol>
+      {p.setupTest.steps.map((s) => (
+        <li><span set:html={inlineMd(s.text)} />{s.command && <pre class="copyable"><code>{s.command}</code></pre>}</li>
+      ))}
+    </ol>
+  </>}
+  <script>import '../scripts/checklist.ts';</script>
+</Base>

@@ -1,0 +1,10 @@
+items:
+  - { type: link, title: "Building effective agents (Anthropic)", url: "https://www.anthropic.com/engineering/building-effective-agents", description: "Workflows versus agents, and when to use each.", when: before }
+  - { type: tool, title: "Zapier Agents", url: "https://zapier.com/agents", description: "Zapier's AI agents product page.", when: during, verify: true }
+  - { type: link, title: "Zapier Help Center", url: "https://help.zapier.com/hc/en-us", description: "Official help for building Zaps.", when: during }
+  - { type: github, title: "OpenClaw (GitHub)", url: "https://github.com/openclaw/openclaw", description: "Open-source personal AI assistant. Read the README security notes.", when: after, verify: true }
+  - { type: link, title: "OpenClaw docs", url: "https://docs.openclaw.ai/", description: "Official documentation.", when: after, verify: true }
+  - { type: github, title: "Hermes Agent (Nous Research, GitHub)", url: "https://github.com/NousResearch/hermes-agent", description: "Open-source agent project. Confirm it is the 'Hermes' meant in the syllabus.", when: after, verify: true }
+  - { type: github, title: "OpenHands (GitHub)", url: "https://github.com/OpenHands/OpenHands", description: "Open-source platform for AI-driven development.", when: after, verify: true }
+  - { type: link, title: "OpenHands docs: introduction", url: "https://docs.openhands.dev/overview/introduction", description: "Official overview and quickstart links.", when: after, verify: true }
+  - { type: link, title: "Hugging Face AI Agents Course", url: "https://huggingface.co/learn/agents-course/unit0/introduction", description: "Free course on agents.", when: after }
