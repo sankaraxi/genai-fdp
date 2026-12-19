@@ -30,10 +30,10 @@ banner: null    # optional: "images/banner.jpg" (file in public/). Leave null fo
 
 event:
   date: 2026-12-19                    # YYYY-MM-DD
-  startTime: "08:30"                  # 24-hour
-  endTime: "16:30"
+  startTime: "09:30"                  # 24-hour
+  endTime: "16:00"
   timezone: "Asia/Kolkata"
-  venue: "Seminar Hall, IT Tower 1, 5th Floor, Wing A"
+  venue: "IT Tower 1, School of Innovation"  # [REPLACE] leave empty to hid
   venueAddress: ""
   mapUrl: ""                          # [REPLACE] a Google Maps link; leave empty to hide
   audience: "Faculty from KiTE engineering departments"

@@ -6,7 +6,7 @@ import { render } from 'astro:content';
 import { config, url } from '../../lib/config';
 import { getSessions, getSchedule, findPerson } from '../../lib/data';
 import { getAllResources } from '../../lib/resources';
-import { fmtDuration, fmt12 } from '../../lib/time';
+import { fmtDuration } from '../../lib/time';
 
 export async function getStaticPaths() {
   const sessions = await getSessions();
@@ -32,7 +32,6 @@ const prereqSessions = (await getSessions()).filter((s) => d.prerequisites.inclu
   <h1 class="page-title" style="margin-top:0.25rem">Session {d.order}: {d.title}</h1>
   <p class="session-meta">
     {minutes ? fmtDuration(minutes) : 'Duration to be set'}
-    {row && <> &middot; {fmt12(row.start)} to {fmt12(row.end)}</>}
     &middot; {d.hands_on ? <span class="tag hands">Hands-on</span> : <span class="tag">Lecture</span>}
   </p>
   <p class="lead">{d.summary}</p>
