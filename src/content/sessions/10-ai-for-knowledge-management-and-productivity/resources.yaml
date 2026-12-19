@@ -4,3 +4,5 @@ items:
   - { type: tool, title: "Obsidian", url: "https://obsidian.md/", description: "Notes stored as plain Markdown files on your computer.", when: after }
   - { type: tool, title: "Zotero", url: "https://www.zotero.org/", description: "Free reference manager for papers and PDFs.", when: after }
   - { type: link, title: "Google AI Essentials", url: "https://grow.google/ai-essentials/", description: "Introductory course on using AI tools for productivity.", when: after }
+  - { type: link, title: "Obsidian Help", url: "https://help.obsidian.md/", description: "Official guide to vaults, links, properties, templates and plugins.", when: during }
+  - { type: link, title: "Claude Help Center", url: "https://support.claude.com/", description: "Official help on memory, Projects and settings in Claude.", when: during }
