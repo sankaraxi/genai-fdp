@@ -8,3 +8,6 @@ items:
   - { type: github, title: "OpenHands (GitHub)", url: "https://github.com/OpenHands/OpenHands", description: "Open-source platform for AI-driven development.", when: after }
   - { type: link, title: "OpenHands docs: introduction", url: "https://docs.openhands.dev/overview/introduction", description: "Official overview and quickstart links.", when: after }
   - { type: link, title: "Hugging Face AI Agents Course", url: "https://huggingface.co/learn/agents-course/unit0/introduction", description: "Free course on agents.", when: after }
+  - { type: link, title: "Hermes Agent documentation", url: "https://hermes-agent.nousresearch.com/docs", description: "Official docs: installation, quickstart and features.", when: during }
+  - { type: link, title: "OpenClaw quickstart", url: "https://docs.openclaw.ai/quickstart", description: "Official install and onboarding steps.", when: during }
+  - { type: link, title: "OpenHands documentation", url: "https://docs.openhands.dev/", description: "Official docs: local setup, GUI server and local models.", when: during }
