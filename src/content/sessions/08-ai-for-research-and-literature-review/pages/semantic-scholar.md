@@ -5,7 +5,7 @@ session_label: "Research tools"
 
 Site: https://www.semanticscholar.org
 
-> Features change over time. Confirm in the Semantic Scholar help pages.
+> Semantic Scholar is a free, AI-powered academic search and discovery tool used to find, skim, and track scientific papers across more than 200 million indexed record.
 
 ### 1. Setup / Login
 
